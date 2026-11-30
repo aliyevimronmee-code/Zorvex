@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<title>ZORVEX IELTS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090711;--panel:#121020;--panel2:#1b1630;--p:#a855f7;--p2:#c084fc;--muted:#a49bb9;--border:#302544;--green:#4ade80;--red:#f87171}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:20;background:rgba(9,7,17,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--border);padding:14px 5%;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.hi{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:19px;letter-spacing:1px}.logo span{color:var(--p2)}
+.badge{background:#25163c;border:1px solid #57347a;color:#e9c8ff;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:bold}
+main{max-width:1000px;margin:auto;padding:22px 5% 120px}
+.page{display:none;animation:f .25s}.page.active{display:block}
+@keyframes f{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.hero{background:radial-gradient(circle at 80% 20%,#54247b 0,transparent 40%),linear-gradient(135deg,#171026,#0d0a19);border:1px solid var(--border);border-radius:24px;padding:32px 22px;margin-bottom:20px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:10px 0 14px}.hero h1 span{color:var(--p2)}
+.hero p{color:var(--muted);line-height:1.7;margin-bottom:18px}
+.tag{color:var(--p2);font-size:12px;font-weight:bold;letter-spacing:2px}
+h2.t{font-size:22px;margin:22px 0 12px}
+.btn{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;padding:12px 18px;border-radius:12px;font-weight:bold}
+.btn.s{background:var(--panel2);border:1px solid var(--border)}.btn.sm{padding:8px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;min-width:0;margin-bottom:12px}
+.grid .card{margin-bottom:0}
+.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.card h3{margin-bottom:8px}
+.feat{cursor:pointer;transition:.2s}.feat:hover{border-color:var(--p);transform:translateY(-3px)}
+.big{font-size:28px;font-weight:900;color:var(--p2);margin-top:6px}
+input,select,textarea{background:#0d0a18;border:1px solid var(--border);border-radius:12px;color:#fff;padding:12px;outline:none;width:100%}
+textarea{min-height:240px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.row>input,.row>select{flex:1;min-width:90px}
+.q{padding:14px 0;border-bottom:1px solid var(--border);line-height:1.5}.q:last-child{border:none}
+.q select{margin-top:8px}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.st{color:var(--muted);font-size:13px;margin-top:10px;white-space:pre-line;line-height:1.6}
+.pass{line-height:1.8;font-size:15px;color:#ddd}
+.timer{font-size:30px;font-weight:900;color:var(--p2)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,10,24,.97);border-top:1px solid var(--border);display:flex;gap:5px;padding:9px 3% calc(9px + env(safe-area-inset-bottom,0px));overflow-x:auto}
+.nb{background:transparent;color:var(--muted);padding:10px 8px;border-radius:12px;font-size:12px;flex:1;min-width:66px}
+.nb.active{background:#2a1740;color:var(--p2)}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="hi"><div class="logo">ZORVEX <span>IELTS</span></div><div class="badge">🎯 Target: <span id="hb">7.0</span></div></div></header>
+<main>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="tag">IELTS UCHUN AI TAYYORGARLIK</div>
+    <h1>Kerakli band ballni<br><span>birinchi urinishda ol.</span></h1>
+    <p>Reading, Speaking, Writing mashqlari, lug‘at, ball hisoblagichlar va kunlik reja — bitta joyda.</p>
+    <button class="btn" onclick="showPage('reading')">Mashqni boshlash →</button>
+  </div>
+  <div class="grid">
+    <div class="card"><p>Reading urinishlari</p><div class="big" id="sR">0</div></div>
+    <div class="card"><p>Speaking mashqlari</p><div class="big" id="sS">0</div></div>
+    <div class="card"><p>Writing mashqlari</p><div class="big" id="sW">0</div></div>
+  </div>
+  <h2 class="t">🗓 Kunlik reja</h2>
+  <div class="card">
+    <p>Maqsadli band va imtihongacha qolgan haftalar:</p>
+    <div class="row"><select id="tb"></select><input id="wk" type="number" min="1" max="52" value="8"><button class="btn sm" onclick="makePlan()">Reja tuzish</button></div>
+    <div class="st" id="plan"></div>
+  </div>
+  <h2 class="t">Bo‘limlar</h2>
+  <div class="grid">
+    <div class="card feat" onclick="showPage('reading')"><h3>📖 Reading</h3><p>Matn va savollar, avtomatik baho</p></div>
+    <div class="card feat" onclick="showPage('speaking')"><h3>🎙️ Speaking</h3><p>Mavzu, mikrofon, tezlik tahlili</p></div>
+    <div class="card feat" onclick="showPage('writing')"><h3>✍️ Writing</h3><p>Mavzu, taymer, so‘z sanagich</p></div>
+    <div class="card feat" onclick="showPage('words')"><h3>📚 Lug‘at</h3><p>IELTS uchun muhim so‘zlar</p></div>
+    <div class="card feat" onclick="showPage('tools')"><h3>🧮 Hisoblagich</h3><p>Overall band va ball konvertori</p></div>
+  </div>
+</section>
+
+<section class="page" id="reading">
+  <h2 class="t">📖 Reading mashqi</h2>
+  <div class="card"><h3>Urban Beekeeping</h3><div class="pass" id="passage"></div></div>
+  <div class="card" id="rq"></div>
+  <button class="btn" onclick="checkReading()">Tekshirish</button>
+  <div class="card" id="rr" style="margin-top:12px;display:none"></div>
+</section>
+
+<section class="page" id="speaking">
+  <h2 class="t">🎙️ Speaking mashqi</h2>
+  <div class="card">
+    <div class="row" style="margin-top:0">
+      <select id="part"><option value="1">Part 1</option><option value="2">Part 2 (cue card)</option><option value="3">Part 3</option></select>
+      <button class="btn sm" onclick="newTopic()">Yangi savol</button>
+    </div>
+    <h3 id="topic" style="margin-top:14px;line-height:1.5"></h3>
+    <div class="row">
+      <button class="btn" id="recBtn" onclick="toggleRec()">🎙️ Yozishni boshlash</button>
+      <span class="timer" id="sTimer">00:00</span>
+    </div>
+    <div class="st" id="sOut"></div>
+  </div>
+  <p class="note">Brauzer ovozni matnga o‘giradi (Chrome tavsiya etiladi). Bu yerda faqat tezlik va so‘z sonini ko‘rasiz; haqiqiy band baho AI server ulangandan keyin beriladi.</p>
+</section>
+
+<section class="page" id="writing">
+  <h2 class="t">✍️ Writing (Task 2)</h2>
+  <div class="card">
+    <h3 id="wTopic" style="line-height:1.5"></h3>
+    <div class="row"><button class="btn s sm" onclick="newWTopic()">Boshqa mavzu</button><button class="btn sm" onclick="wTimer()">⏱ 40 daqiqa</button><span class="timer" id="wClock">40:00</span></div>
+    <textarea id="essay" style="margin-top:12px" placeholder="Inshoingizni shu yerga yozing..." oninput="countW()"></textarea>
+    <div class="row"><b id="wc">0 so‘z</b><button class="btn sm" onclick="checkEssay()">Tekshirish</button></div>
+    <div class="st" id="wOut"></div>
+  </div>
+  <p class="note">Bu tekshiruv faqat tuzilish va so‘z sonini sanaydi. Mazmun va grammatikani baholash uchun AI server kerak.</p>
+</section>
+
+<section class="page" id="words">
+  <h2 class="t">📚 IELTS lug‘ati</h2>
+  <p class="note" style="margin:0 0 12px">So‘zni bosib tarjimasini ko‘ring.</p>
+  <div class="card" id="wl"></div>
+</section>
+
+<section class="page" id="tools">
+  <h2 class="t">🧮 Overall band hisoblagich</h2>
+  <div class="card">
+    <div class="row" style="margin-top:0"><input id="bL" type="number" step="0.5" min="0" max="9" placeholder="Listening"><input id="bR" type="number" step="0.5" min="0" max="9" placeholder="Reading"></div>
+    <div class="row"><input id="bW" type="number" step="0.5" min="0" max="9" placeholder="Writing"><input id="bS" type="number" step="0.5" min="0" max="9" placeholder="Speaking"></div>
+    <div class="row"><button class="btn" onclick="calcBand()">Hisoblash</button><b class="big" id="bOut"></b></div>
+  </div>
+  <h2 class="t">To‘g‘ri javob → band</h2>
+  <div class="card">
+    <div class="row" style="margin-top:0"><select id="cType"><option value="L">Listening</option><option value="R">Reading (Academic)</option></select><input id="cRaw" type="number" min="0" max="40" placeholder="0–40"></div>
+    <div class="row"><button class="btn" onclick="convRaw()">Aniqlash</button><b class="big" id="cOut"></b></div>
+    <p class="note">Jadval taxminiy; har bir imtihon biroz farq qilishi mumkin.</p>
+  </div>
+  <p class="note">IELTS® — British Council, IDP va Cambridge'ning savdo belgisi. Bu sayt ular bilan bog‘liq emas, mashqlar o‘zimizniki.</p>
+</section>
+
+</main>
+<nav>
+  <button class="nb active" data-p="home" onclick="showPage('home')">🏠 Bosh</button>
+  <button class="nb" data-p="reading" onclick="showPage('reading')">📖 Reading</button>
+  <button class="nb" data-p="speaking" onclick="showPage('speaking')">🎙️ Speaking</button>
+  <button class="nb" data-p="writing" onclick="showPage('writing')">✍️ Writing</button>
+  <button class="nb" data-p="words" onclick="showPage('words')">📚 Lug‘at</button>
+  <button class="nb" data-p="tools" onclick="showPage('tools')">🧮 Hisob</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+function S(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
+function W(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+
+let stats = S("zvIelts", { r: [], s: 0, w: 0 });
+let target = S("zvTarget", 7);
+
+function showPage(p) {
+  document.querySelectorAll(".page").forEach(x => x.classList.toggle("active", x.id === p));
+  document.querySelectorAll(".nb").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (p === "home") renderHome();
+}
+
+/* ---------- Bosh sahifa ---------- */
+function renderHome() {
+  $("sR").textContent = stats.r.length;
+  $("sS").textContent = stats.s;
+  $("sW").textContent = stats.w;
+  $("hb").textContent = target;
+}
+$("tb").innerHTML = Array.from({ length: 11 }, (_, i) => 4 + i * 0.5).map(b => `<option ${b === target ? "selected" : ""}>${b}</option>`).join("");
+
+function makePlan() {
+  target = Number($("tb").value);
+  W("zvTarget", target);
+  const wk = Math.max(1, Math.min(52, Number($("wk").value) || 8));
+  const days = [
+    "Dushanba — Reading: 1 ta matn + noma'lum so‘zlar",
+    "Seshanba — Listening: 1 ta bo‘lim, xatolarni tahlil qilish",
+    "Chorshanba — Writing: Task 2 inshosi (40 daqiqa)",
+    "Payshanba — Speaking: Part 1–3 yozib eshitish",
+    "Juma — Lug‘at: 15 ta yangi so‘z + takrorlash",
+    "Shanba — To‘liq mashq (mock)",
+    "Yakshanba — dam va zaif joylarni takrorlash"
+  ];
+  const level = target >= 7.5 ? "Har kuni ~2 soat." : target >= 6 ? "Har kuni ~1.5 soat." : "Har kuni ~1 soat.";
+  $("plan").textContent = `${wk} hafta, maqsad: ${target}. ${level}\n` + days.join("\n");
+  renderHome();
+}
+
+/* ---------- Reading ---------- */
+const passage = "Urban beekeeping has grown rapidly in many cities over the past decade. Rooftop hives are now common in London, Paris and New York. Supporters argue that city bees find a wide variety of flowers in parks and gardens, while farmland bees often feed on a single crop. However, some scientists warn that too many hives can leave wild pollinators with less food. A 2019 study in one large city found that honeybee numbers had risen sharply, while several native bee species had become less common. Experts recommend that cities plant more flowering species before adding new hives.";
+const TFNG = ["True", "False", "Not Given"];
+const RQ = [
+  { q: "Rooftop hives can now be found in several major cities.", o: TFNG, a: 0, why: "London, Paris va New York keltirilgan." },
+  { q: "Farmland bees feed on a wide variety of crops.", o: TFNG, a: 1, why: "Matnda: ular ko‘pincha bitta ekin bilan oziqlanadi." },
+  { q: "All scientists agree that urban beekeeping is harmful.", o: TFNG, a: 1, why: "Matnda faqat 'some scientists' deyilgan." },
+  { q: "The 2019 study was carried out in London.", o: TFNG, a: 2, why: "Faqat 'one large city' deyilgan, nomi yo‘q." },
+  { q: "Experts suggest planting more flowers before adding new hives.", o: TFNG, a: 0, why: "Oxirgi gapda aynan shunday." },
+  { q: "What is the main concern about too many hives?", o: ["Higher honey prices", "Less food for wild pollinators", "More bee diseases"], a: 1, why: "'leave wild pollinators with less food'." }
+];
+$("passage").textContent = passage;
+$("rq").innerHTML = RQ.map((x, i) => `<div class="q"><b>${i + 1}.</b> ${esc(x.q)}<select id="rq${i}"><option value="">Tanlang...</option>${x.o.map((o, j) => `<option value="${j}">${esc(o)}</option>`).join("")}</select></div>`).join("");
+
+const RL = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,0]];
+const LL = [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,0]];
+const toBand = (t, n) => (t.find(r => n >= r[0]) || [0, 0])[1];
+
+function checkReading() {
+  let score = 0;
+  const lines = RQ.map((x, i) => {
+    const v = $("rq" + i).value;
+    const right = v !== "" && Number(v) === x.a;
+    if (right) score++;
+    return `<div class="q ${right ? "ok" : "bad"}">${i + 1}. ${right ? "✓ To‘g‘ri" : "✗ Noto‘g‘ri"} — javob: <b>${esc(x.o[x.a])}</b><br><small style="color:var(--muted)">${esc(x.why)}</small></div>`;
+  }).join("");
+  const band = toBand(RL, Math.round(score / RQ.length * 40));
+  stats.r.push(score); W("zvIelts", stats);
+  const r = $("rr");
+  r.style.display = "block";
+  r.innerHTML = `<h3>Natija: ${score} / ${RQ.length}</h3><p>Taxminiy band (40 savolga proporsional): <b class="ok">${band}</b></p>${lines}`;
+}
+
+/* ---------- Speaking ---------- */
+const SP = {
+  1: ["Do you work or are you a student?", "What do you usually do in your free time?", "Tell me about your hometown.", "Do you like cooking? Why or why not?", "How do you usually travel around your city?", "What kind of music do you enjoy?"],
+  2: ["Describe a person who has influenced you. You should say: who the person is, how you know them, what they did, and explain why they influenced you.", "Describe a place you would like to visit. You should say: where it is, how you would get there, what you would do there, and explain why you want to go.", "Describe a useful skill you learned. You should say: what it is, when you learned it, how you learned it, and explain why it is useful.", "Describe a memorable meal. You should say: where you had it, who you were with, what you ate, and explain why it was memorable."],
+  3: ["How has technology changed the way people learn languages?", "Do you think people travel more today than in the past? Why?", "What are the advantages of learning a foreign language at a young age?", "How important is it for children to learn about other cultures?"]
+};
+function newTopic() { $("topic").textContent = pick(SP[$("part").value]); $("sOut").textContent = ""; }
+$("part").addEventListener("change", newTopic);
+
+let rec = null, recText = "", recTimer = null, recSec = 0, recOn = false;
+function toggleRec() {
+  if (recOn) { stopRec(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("Ovozni tanish bu brauzerda ishlamaydi. Chrome'da oching va mikrofonga ruxsat bering."); return; }
+  recText = ""; recSec = 0; recOn = true;
+  $("recBtn").textContent = "⏹ To‘xtatish";
+  $("sOut").textContent = "Tinglayapman...";
+  rec = new SR();
+  rec.lang = "en-US"; rec.continuous = true; rec.interimResults = false;
+  rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) recText += e.results[i][0].transcript + " "; };
+  rec.onerror = () => { $("sOut").textContent = "Mikrofon xatosi. Ruxsatni tekshiring."; };
+  rec.onend = () => { if (recOn) { try { rec.start(); } catch (e) {} } };
+  rec.start();
+  recTimer = setInterval(() => { recSec++; $("sTimer").textContent = mmss(recSec); }, 1000);
+}
+function stopRec() {
+  recOn = false;
+  clearInterval(recTimer);
+  try { rec.stop(); } catch (e) {}
+  $("recBtn").textContent = "🎙️ Yozishni boshlash";
+  const words = recText.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) { $("sOut").textContent = "Hech narsa eshitilmadi. Qayta urinib ko‘ring."; return; }
+  const wpm = recSec ? Math.round(words.length / recSec * 60) : 0;
+  const uniq = Math.round(new Set(words.map(w => w.toLowerCase())).size / words.length * 100);
+  const fill = words.filter(w => /^(um|uh|er|like)$/i.test(w)).length;
+  $("sOut").textContent = `Matn: ${recText.trim()}\n\nSo‘zlar: ${words.length} · Tezlik: ${wpm} so‘z/daqiqa · Takrorlanmagan so‘zlar: ${uniq}% · To‘ldiruvchilar (um, uh, like): ${fill}\n` +
+    (wpm < 90 ? "Sekin gapiryapsiz, bemalol tezroq bo‘lishi mumkin." : wpm > 170 ? "Biroz shoshilyapsiz." : "Tezlik yaxshi (taxminan 100–160).");
+  stats.s++; W("zvIelts", stats);
+}
+
+/* ---------- Writing ---------- */
+const WT = ["Some people think that children should start learning a foreign language at primary school. Others believe it is better to wait until secondary school. Discuss both views and give your opinion.", "In many countries, more people are working from home. Do the advantages of this trend outweigh the disadvantages?", "Some people believe that universities should focus on practical skills rather than academic subjects. To what extent do you agree or disagree?", "The internet has made it easier to access information, but it has also made it harder to find reliable sources. Discuss and give your opinion."];
+function newWTopic() { $("wTopic").textContent = pick(WT); }
+function countW() { const n = $("essay").value.trim().split(/\s+/).filter(Boolean).length; $("wc").textContent = n + " so‘z"; return n; }
+let wInt = null;
+function wTimer() {
+  clearInterval(wInt);
+  let s = 40 * 60;
+  $("wClock").textContent = mmss(s);
+  wInt = setInterval(() => { s--; $("wClock").textContent = mmss(s); if (s <= 0) { clearInterval(wInt); alert("Vaqt tugadi!"); } }, 1000);
+}
+function checkEssay() {
+  const t = $("essay").value.trim(), n = countW();
+  const paras = t.split(/\n\s*\n/).filter(Boolean).length;
+  const link = (t.match(/\b(however|moreover|furthermore|therefore|although|in addition|for example|on the other hand|in conclusion|as a result)\b/gi) || []).length;
+  const ok = (c, y, m) => (c ? "✅ " : "⚠️ ") + (c ? y : m);
+  $("wOut").textContent = [
+    ok(n >= 250, `So‘z soni yetarli (${n})`, `250 ta so‘zdan kam (${n})`),
+    ok(paras >= 4, `Abzatslar soni: ${paras}`, `Kamida 4 abzats kerak (hozir ${paras}). Abzatslar orasiga bo‘sh qator qo‘ying`),
+    ok(link >= 4, `Bog‘lovchilar: ${link}`, `Bog‘lovchi so‘zlar kam (${link}): however, moreover, therefore...`)
+  ].join("\n");
+  stats.w++; W("zvIelts", stats);
+}
+
+/* ---------- Lug'at ---------- */
+const VOC = [["mitigate","yumshatmoq, kamaytirmoq"],["substantial","sezilarli, katta"],["inevitable","muqarrar"],["perspective","nuqtai nazar"],["sustainable","barqaror"],["fluctuate","tebranmoq (o‘zgarib turmoq)"],["thorough","puxta, to‘liq"],["acquire","egallamoq, olmoq"],["controversial","bahsli"],["detrimental","zararli"],["enhance","oshirmoq, yaxshilamoq"],["consequence","oqibat"],["adequate","yetarli"],["prevalent","keng tarqalgan"],["implement","amalga oshirmoq"],["comprehensive","har tomonlama"],["undermine","putur yetkazmoq"]];
+$("wl").innerHTML = VOC.map((v, i) => `<div class="q" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b>${esc(v[0])}</b><div id="vm${i}" class="st" style="margin:4px 0 0;display:none">${esc(v[1])}</div></div><div class="row" style="margin:0"><button class="btn s sm" data-t="${i}">👁</button><button class="btn sm" data-s="${esc(v[0])}">🔊</button></div></div>`).join("");
+$("wl").addEventListener("click", e => {
+  const t = e.target.closest("[data-t]"), s = e.target.closest("[data-s]");
+  if (t) { const el = $("vm" + t.dataset.t); el.style.display = el.style.display === "none" ? "block" : "none"; }
+  if (s) speak(s.dataset.s);
+});
+function speak(text) {
+  if (!("speechSynthesis" in window)) { new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=" + encodeURIComponent(text)).play().catch(() => {}); return; }
+  const y = window.speechSynthesis; y.cancel();
+  setTimeout(() => { const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.9; y.resume(); y.speak(u); }, 100);
+}
+
+/* ---------- Hisoblagichlar ---------- */
+function calcBand() {
+  const v = ["bL", "bR", "bW", "bS"].map(id => parseFloat($(id).value));
+  if (v.some(x => isNaN(x) || x < 0 || x > 9)) { $("bOut").textContent = "0–9 oralig‘ida to‘ldiring"; return; }
+  const avg = v.reduce((a, b) => a + b, 0) / 4;
+  const f = Math.floor(avg), d = avg - f;
+  $("bOut").textContent = "Overall: " + (d < 0.25 ? f : d < 0.75 ? f + 0.5 : f + 1);
+}
+function convRaw() {
+  const n = parseInt($("cRaw").value, 10);
+  if (isNaN(n) || n < 0 || n > 40) { $("cOut").textContent = "0–40"; return; }
+  $("cOut").textContent = "Band: " + toBand($("cType").value === "L" ? LL : RL, n);
+}
+
+/* ---------- Boshlash ---------- */
+newTopic(); newWTopic(); renderHome();
+</script>
+</body>
+</html>
