@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<title>ZORVEX ENGLISH</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090711;--panel:#121020;--panel2:#1b1630;--purple:#a855f7;--purple2:#c084fc;--text:#fff;--muted:#a49bb9;--border:#302544;--green:#4ade80;--red:#f87171}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:20;background:rgba(9,7,17,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--border);padding:14px 5%}
+.header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--purple2)}
+.header-right{display:flex;align-items:center;gap:10px}
+select{background:var(--panel);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;max-width:150px}
+.xp{background:#25163c;color:#e9c8ff;border:1px solid #57347a;border-radius:20px;padding:9px 13px;font-size:13px;font-weight:bold;white-space:nowrap}
+main{max-width:1200px;margin:auto;padding:25px 5% 120px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:radial-gradient(circle at 80% 20%,#54247b 0,transparent 40%),linear-gradient(135deg,#171026,#0d0a19);border:1px solid var(--border);border-radius:25px;padding:35px 25px;margin-bottom:25px;overflow:hidden}
+.tag{color:var(--purple2);font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:15px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin-bottom:15px}
+.hero h1 span{color:var(--purple2)}
+.hero p{color:var(--muted);line-height:1.7;max-width:550px;margin-bottom:22px}
+.btn{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;padding:13px 19px;border-radius:12px;font-weight:bold;transition:.2s}
+.btn:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn.small{padding:9px 13px;font-size:13px}
+.section-title{font-size:23px;margin:25px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;min-width:0}
+.card h3{margin:10px 0}
+.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.card-icon{font-size:28px}
+.stat{font-size:27px;font-weight:900;color:var(--purple2);margin-top:10px}
+.progress{height:8px;background:#282137;border-radius:10px;overflow:hidden;margin-top:14px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#9333ea,#c084fc);transition:.3s}
+.feature{cursor:pointer;transition:.2s}
+.feature:hover{border-color:var(--purple);transform:translateY(-3px)}
+.search{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:#fff;margin-bottom:15px;outline:none}
+.word-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.word-row:last-child{border-bottom:none}
+.word-row small{color:var(--muted);display:block;margin-top:5px}
+.word-actions{display:flex;gap:7px;flex-wrap:wrap}
+.grammar-item{margin-bottom:12px}
+.grammar-item p{margin:10px 0}
+.quiz-option{display:block;width:100%;background:var(--panel2);color:#fff;border:1px solid var(--border);padding:14px;border-radius:12px;margin-top:10px;text-align:start}
+.quiz-option:not(:disabled):hover{border-color:var(--purple)}
+.quiz-option.right{border-color:var(--green);background:#12301f}
+.quiz-option.wrong{border-color:var(--red);background:#3a1717}
+#quizFeedback{margin-top:15px;color:var(--purple2);min-height:22px}
+.tutor-card{background:radial-gradient(circle at 80% 0%,#39205b,transparent 45%),var(--panel);border:1px solid #57347a;border-radius:22px;padding:22px}
+.tutor-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.avatar{width:52px;height:52px;background:linear-gradient(135deg,#a855f7,#4c1d95);border-radius:16px;display:grid;place-items:center;font-size:25px}
+.tutor-head p{color:var(--muted);font-size:13px;margin-top:5px}
+.locked{text-align:center;padding:25px 10px}
+.lock-icon{font-size:50px;margin-bottom:15px}
+.locked p{color:var(--muted);line-height:1.7;margin:15px 0 20px}
+.premium-label{display:inline-block;background:#3b1b58;color:#e9c8ff;border:1px solid #70449b;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:1px}
+.chat{height:300px;overflow-y:auto;background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:15px}
+.message{max-width:85%;width:fit-content;padding:12px;border-radius:13px;margin-bottom:10px;line-height:1.5;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.ai{background:#211832;border:1px solid #3a2b50}
+.message.user{background:#6d28d9;margin-inline-start:auto}
+.chat-input{display:flex;gap:8px}
+.chat-input input{min-width:0;flex:1;background:#0d0a18;border:1px solid var(--border);border-radius:12px;color:#fff;padding:13px;outline:none}
+.voice-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.status{color:var(--muted);font-size:12px;margin-top:12px;min-height:18px;white-space:pre-line}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,10,24,.97);border-top:1px solid var(--border);display:flex;justify-content:center;padding:9px 3% calc(9px + env(safe-area-inset-bottom,0px));gap:5px}
+.nav-btn{background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px;font-size:12px;flex:1;max-width:130px}
+.nav-btn.active{background:#2a1740;color:var(--purple2)}
+.hidden{display:none!important}
+@media (max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.hero{padding:27px 20px}
+.card{padding:15px}
+nav{overflow-x:auto;justify-content:flex-start}
+.nav-btn{min-width:68px;padding:10px 8px}
+.logo{font-size:16px}
+.header-inner{gap:7px}
+select{max-width:115px;padding:8px;font-size:12px}
+}
+.hero{position:relative}
+.hero>*:not(#globe):not(#gToggle){position:relative;z-index:1}
+#globe{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(55%,420px);aspect-ratio:1;z-index:0;pointer-events:none}
+#globe canvas{width:100%;height:100%;display:block}
+#gToggle{position:absolute;right:14px;bottom:14px;z-index:2}
+.hero{touch-action:pan-y}
+@media (max-width:700px){#globe{width:80%;right:-25%;opacity:.5}}
+</style>
+</head>
+<body>
+
+<div id="authOverlay" style="position:fixed;inset:0;z-index:1000;background:rgba(9,7,17,.98);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto">
+  <div style="width:100%;max-width:420px;background:#121020;border:1px solid #57347a;border-radius:22px;padding:25px;box-shadow:0 20px 70px #0008">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:25px;font-weight:900">ZORVEX <span style="color:#c084fc">ENGLISH</span></div>
+      <p style="color:#a49bb9;margin-top:8px">Hisobingga kir yoki yangi hisob yarat</p>
+    </div>
+    <div id="authNameWrap" style="margin-bottom:12px">
+      <label for="authName" style="display:block;margin-bottom:6px;color:#c084fc;font-size:13px">Isming</label>
+      <input id="authName" autocomplete="name" placeholder="Isming" style="width:100%;padding:13px;border-radius:10px;border:1px solid #302544;background:#090711;color:white">
+    </div>
+    <div style="margin-bottom:12px">
+      <label for="authEmail" style="display:block;margin-bottom:6px;color:#c084fc;font-size:13px">Email</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="email@example.com" style="width:100%;padding:13px;border-radius:10px;border:1px solid #302544;background:#090711;color:white">
+    </div>
+    <div style="margin-bottom:16px">
+      <label for="authPassword" style="display:block;margin-bottom:6px;color:#c084fc;font-size:13px">Parol</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Kamida 6 ta belgi" style="width:100%;padding:13px;border-radius:10px;border:1px solid #302544;background:#090711;color:white">
+    </div>
+    <button class="btn" id="authSubmit" style="width:100%">Ro‘yxatdan o‘tish</button>
+    <button class="btn secondary" id="authSwitch" style="width:100%;margin-top:10px">Hisobim bor — Kirish</button>
+    <div id="authStatus" role="status" style="color:#c084fc;line-height:1.5;font-size:13px;margin-top:14px;min-height:20px;text-align:center"></div>
+    <p style="color:#827991;font-size:11px;line-height:1.5;margin-top:10px;text-align:center">Parolingni hech kimga yuborma. Email tasdiqlash yoqilgan bo‘lsa, pochtangni tekshir.</p>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">ZORVEX <span>ENGLISH</span></div>
+    <div class="header-right">
+      <div class="xp">⭐ <span id="xp">0</span> XP</div>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="uz">🇺🇿 O‘zbekcha</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="kk">🇰🇿 Қазақша</option>
+        <option value="ky">🇰🇬 Кыргызча</option>
+        <option value="tg">🇹🇯 Тоҷикӣ</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="id">🇮🇩 Indonesia</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div id="globe"></div>
+    <button class="btn secondary small" id="gToggle" aria-label="3D animatsiyani to'xtatish">⏸ 3D</button>
+    <div class="tag">WELCOME TO ZORVEX</div>
+    <h1>Learn English.<br><span>Change Your Future.</span></h1>
+    <p data-i18n="heroText">Ingliz tilini o‘rgan, yangi so‘zlarni yodla va o‘z kelajagingni yarat.</p>
+    <button class="btn" onclick="showPage('words')" data-i18n="start">O‘rganishni boshlash →</button>
+  </div>
+
+  <h2 class="section-title" data-i18n="yourProgress">Sening natijalaring</h2>
+  <div class="grid">
+    <div class="card"><p data-i18n="totalXP">Jami XP</p><div class="stat" id="statXP">0</div></div>
+    <div class="card"><p data-i18n="wordsLearned">O‘rganilgan so‘zlar</p><div class="stat" id="statWords">0</div></div>
+    <div class="card"><p data-i18n="correctAnswers">To‘g‘ri javoblar</p><div class="stat" id="statCorrect">0</div></div>
+  </div>
+
+  <h2 class="section-title" data-i18n="learning">O‘rganish</h2>
+  <div class="grid">
+    <div class="card feature" onclick="showPage('words')"><div class="card-icon">📚</div><h3><span data-t2="nWords">Vocabulary</span></h3><p data-i18n="vocabDesc">Yangi inglizcha so‘zlar</p></div>
+    <div class="card feature" onclick="showPage('grammar')"><div class="card-icon">📝</div><h3><span data-t2="nGrammar">Grammar</span></h3><p data-i18n="grammarDesc">Grammatika darslari</p></div>
+    <div class="card feature" onclick="showPage('quiz')"><div class="card-icon">🎯</div><h3><span data-t2="nQuiz">Quiz</span></h3><p data-i18n="quizDesc">Bilimingni tekshir</p></div>
+    <div class="card feature" onclick="showPage('speaking')"><div class="card-icon">🎙️</div><h3><span data-t2="nSpeak">Speaking</span></h3><p data-i18n="speakingDesc">Talaffuzni mashq qil</p></div>
+    <div class="card feature" onclick="showPage('teacher')"><div class="card-icon">🤖</div><h3><span data-t2="nAI">AI Teacher</span></h3><p data-i18n="teacherDesc">Premium ovozli ustoz</p><br><span class="premium-label">🔒 PREMIUM</span></div>
+  </div>
+</section>
+
+<section class="page" id="words">
+  <h1 class="section-title">📚 <span data-t2="nWords">Vocabulary</span></h1>
+  <p style="color:var(--muted);margin-bottom:15px" data-i18n="wordsSubtitle">Inglizcha so‘zlarni o‘rgan</p>
+  <input class="search" id="wordSearch" placeholder="Search words..." oninput="renderWords()">
+  <div class="card" id="wordList"></div>
+</section>
+
+<section class="page" id="grammar">
+  <h1 class="section-title">📝 <span data-t2="nGrammar">Grammar</span></h1>
+  <div class="card grammar-item"><h3>Present Simple</h3><p>We use Present Simple for habits and facts.</p><p style="color:var(--purple2)">I play football every day.</p><p class="uzline">Men har kuni futbol o‘ynayman.</p></div>
+  <div class="card grammar-item"><h3>Present Continuous</h3><p>We use Present Continuous for actions happening now.</p><p style="color:var(--purple2)">I am learning English.</p><p class="uzline">Men ingliz tilini o‘rganyapman.</p></div>
+  <div class="card grammar-item"><h3>Past Simple</h3><p>We use Past Simple for completed past actions.</p><p style="color:var(--purple2)">I watched a movie yesterday.</p><p class="uzline">Men kecha kino ko‘rdim.</p></div>
+  <div class="card grammar-item"><h3>Future Simple</h3><p>We use will + verb for future predictions and decisions.</p><p style="color:var(--purple2)">I will study tomorrow.</p><p class="uzline">Men ertaga o‘qiyman.</p></div>
+</section>
+
+<section class="page" id="quiz">
+  <h1 class="section-title">🎯 <span data-t2="nQuiz">English Quiz</span></h1>
+  <div class="card">
+    <p id="quizCount" style="color:var(--muted)"></p>
+    <h2 id="quizQuestion" style="margin-top:15px"></h2>
+    <div id="quizOptions"></div>
+    <div id="quizFeedback"></div>
+    <button class="btn" id="nextQuiz" style="margin-top:20px" onclick="nextQuestion()" disabled>Next →</button>
+  </div>
+</section>
+
+<section class="page" id="speaking">
+  <h1 class="section-title">🎙️ <span data-t2="nSpeak">Speaking Practice</span></h1>
+  <div class="card">
+    <div class="tag">SPEAKING CHALLENGE</div>
+    <h2 id="speakingText">Hello, how are you?</h2>
+    <p style="color:var(--muted);margin:15px 0"><span data-t2="sHint">Listen to the sentence and repeat it.</span></p>
+    <div class="voice-buttons">
+      <button class="btn" onclick="speakText(document.getElementById('speakingText').textContent)">🔊 <span data-t2="sListen">Listen</span></button>
+      <button class="btn secondary" onclick="startRecognition('speaking')">🎙️ <span data-t2="sSpeak">Speak</span></button>
+      <button class="btn secondary" onclick="nextSpeaking()"><span data-t2="qNext">Next →</span></button>
+    </div>
+    <div class="status" id="speakingStatus"></div>
+  </div>
+</section>
+
+<section class="page" id="teacher">
+  <div class="tutor-card">
+    <div class="tutor-head">
+      <div class="avatar">🤖</div>
+      <div><h2>ZORVEX AI TEACHER</h2><p>Personal English Speaking Tutor</p></div>
+    </div>
+
+    <div id="teacherLocked" class="locked">
+      <div class="lock-icon">🔒</div>
+      <span class="premium-label">PREMIUM ONLY</span>
+      <h2 style="margin-top:15px">Unlock Your AI Teacher</h2>
+      <p>Ovozli AI ustoz bilan ingliz tilida gaplash. Savollar ber, javoblarni eshit va speaking ko‘nikmalaringni rivojlantir.</p>
+      <button class="btn" id="buyBtn" onclick="buyPremium()">💎 Premium olish — Click</button>
+      <div class="status" id="paymentStatus"></div>
+    </div>
+
+    <div id="teacherUnlocked" class="hidden">
+      <div class="chat" id="chat">
+        <div class="message ai">Hello! I'm your English teacher. What would you like to practice today?</div>
+      </div>
+      <div class="chat-input">
+        <input id="teacherInput" placeholder="Write in English..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="btn small" id="sendBtn" onclick="sendMessage()">Send</button>
+      </div>
+      <div class="voice-buttons">
+        <button class="btn" onclick="startRecognition('teacher')">🎙️ <span data-t2="sSpeak">Speak</span></button>
+        <button class="btn secondary" onclick="stopRecognition()">⏹ Stop</button>
+      </div>
+      <div class="status" id="teacherStatus"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>✨ AI Teacher Features</h3>
+    <p style="margin-top:10px">• English conversation<br>• Speaking practice<br>• Vocabulary explanations<br>• Grammar help<br>• Beginner to Advanced</p>
+  </div>
+</section>
+
+<section class="page" id="rating">
+  <h1 class="section-title">🏆 <span data-t2="nRating">Rating</span></h1>
+  <div class="card" style="margin-bottom:15px">
+    <p><span data-t2="rNick">Nickname</span></p>
+    <div class="chat-input" style="margin-top:10px">
+      <input id="nickInput" maxlength="20" placeholder="Your nickname...">
+      <button class="btn small" onclick="saveNick()"><span data-t2="rSave">Save</span></button>
+    </div>
+    <div class="status" id="ratingStatus"></div>
+  </div>
+  <div class="card" id="ratingList"></div>
+</section>
+
+<section class="page" id="profile">
+  <h1 class="section-title">👤 <span data-t2="nProfile">Profile</span></h1>
+  <div class="card">
+    <h2>ZORVEX Student</h2>
+    <p style="margin-top:10px">Learning English every day.</p>
+    <div class="progress"><div id="profileProgress"></div></div>
+    <p style="margin-top:15px"><span data-i18n="totalXP">Total XP</span>: <b id="profileXP">0</b></p>
+    <p style="margin-top:10px"><span data-i18n="wordsLearned">Words learned</span>: <b id="profileWords">0</b></p>
+    <p style="margin-top:10px">Premium: <b id="profilePremium">🔒 Locked</b></p>
+    <button class="btn secondary small" style="margin-top:18px" onclick="resetProgress()">↺ <span data-t2="pReset">Reset progress</span></button>
+    <button class="btn secondary small" id="signOutBtn" style="margin-top:10px">Chiqish</button>
+    <p id="accountEmail" style="color:var(--muted);font-size:12px;margin-top:10px"></p>
+  </div>
+</section>
+
+<footer>© 2026 ZORVEX ENGLISH · Learn without limits.</footer>
+</main>
+
+<nav>
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">🏠 <span data-t2="nHome">Home</span></button>
+  <button class="nav-btn" data-page="words" onclick="showPage('words')">📚 <span data-t2="nWords">Words</span></button>
+  <button class="nav-btn" data-page="grammar" onclick="showPage('grammar')">📝 <span data-t2="nGrammar">Grammar</span></button>
+  <button class="nav-btn" data-page="quiz" onclick="showPage('quiz')">🎯 <span data-t2="nQuiz">Quiz</span></button>
+  <button class="nav-btn" data-page="speaking" onclick="showPage('speaking')">🎙️ <span data-t2="sSpeak">Speak</span></button>
+  <button class="nav-btn" data-page="teacher" onclick="showPage('teacher')">🤖 <span data-t2="nAI">AI</span></button>
+  <button class="nav-btn" data-page="rating" onclick="showPage('rating')">🏆 <span data-t2="nRating">Rating</span></button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile')">👤 <span data-t2="nProfile">Profile</span></button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+/* ---------- Supabase Auth ---------- */
+const SUPABASE_URL = "https://gbssvulemcoiopgcajjju.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Ahf8gYacprAo6Yawu-x_Qg_1c2Zkw0Q";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let authMode = "signup";
+let currentAuthUser = null;
+
+const authOverlay = document.getElementById("authOverlay");
+const authNameWrap = document.getElementById("authNameWrap");
+const authName = document.getElementById("authName");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authSubmit = document.getElementById("authSubmit");
+const authSwitch = document.getElementById("authSwitch");
+const authStatus = document.getElementById("authStatus");
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const signup = mode === "signup";
+  authNameWrap.classList.toggle("hidden", !signup);
+  authPassword.autocomplete = signup ? "new-password" : "current-password";
+  authSubmit.textContent = signup ? "Ro‘yxatdan o‘tish" : "Kirish";
+  authSwitch.textContent = signup ? "Hisobim bor — Kirish" : "Yangi hisob yaratish";
+  authStatus.textContent = "";
+}
+authSwitch.addEventListener("click", () => setAuthMode(authMode === "signup" ? "login" : "signup"));
+
+function showAuthStatus(message, isError = false) {
+  authStatus.textContent = message;
+  authStatus.style.color = isError ? "#f87171" : "#c084fc";
+}
+
+function applyAuthSession(user) {
+  currentAuthUser = user || null;
+  authOverlay.classList.toggle("hidden", !!user);
+  document.getElementById("accountEmail").textContent = user ? "Hisob: " + user.email : "";
+  document.getElementById("signOutBtn").classList.toggle("hidden", !user);
+}
+
+authSubmit.addEventListener("click", async () => {
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+  const name = authName.value.trim();
+
+  if (!email || !password || (authMode === "signup" && !name)) {
+    showAuthStatus("Iltimos, barcha maydonlarni to‘ldir.", true);
+    return;
+  }
+  if (password.length < 6) {
+    showAuthStatus("Parol kamida 6 ta belgidan iborat bo‘lsin.", true);
+    return;
+  }
+
+  authSubmit.disabled = true;
+  authSubmit.textContent = "Kuting...";
+  showAuthStatus("Tekshirilmoqda...");
+
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: name } }
+      });
+      if (error) throw error;
+      if (data.session) {
+        applyAuthSession(data.session.user);
+        showAuthStatus("Hisob yaratildi! Xush kelibsan.");
+      } else {
+        showAuthStatus("Ro‘yxatdan o‘tish boshlandi. Email pochtangga yuborilgan tasdiqlash havolasini och, keyin shu yerga kir.");
+      }
+    } else {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      applyAuthSession(data.user);
+    }
+  } catch (error) {
+    showAuthStatus(error.message || "Xatolik yuz berdi. Qayta urinib ko‘r.", true);
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = authMode === "signup" ? "Ro‘yxatdan o‘tish" : "Kirish";
+  }
+});
+
+document.getElementById("signOutBtn").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    alert("Chiqishda xatolik: " + error.message);
+    return;
+  }
+  applyAuthSession(null);
+  setAuthMode("login");
+});
+
+(async function initSupabaseAuth() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    applyAuthSession(data.session ? data.session.user : null);
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      applyAuthSession(session ? session.user : null);
+    });
+  } catch (error) {
+    showAuthStatus("Supabase bilan ulanishda muammo: " + (error.message || "tekshirib ko‘r"), true);
+  }
+})();
+
+/* Server endpoints (backend kerak) */
+const API = {
+  teacher: "/api/ai-teacher",
+  payment: "/api/create-click-payment",
+  premium: "/api/premium-status",
+  leaderboard: "/api/leaderboard",
+  score: "/api/score"
+};
+
+/* ---------- Xavfsiz localStorage ---------- */
+function store(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : JSON.parse(v);
+  } catch (e) { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ---------- Tillar ---------- */
+const translations = {
+  en: {
+    heroText:"Learn English, memorize new words and create your future.",
+    start:"Start learning →", yourProgress:"Your progress", totalXP:"Total XP",
+    wordsLearned:"Words learned", correctAnswers:"Correct answers", learning:"Learning",
+    vocabDesc:"Learn new English words", grammarDesc:"Grammar lessons", quizDesc:"Test your knowledge",
+    speakingDesc:"Practice pronunciation", teacherDesc:"Premium voice tutor",
+    wordsSubtitle:"Learn English vocabulary", search:"Search words..."
+  },
+  uz: {
+    heroText:"Ingliz tilini o‘rgan, yangi so‘zlarni yodla va o‘z kelajagingni yarat.",
+    start:"O‘rganishni boshlash →", yourProgress:"Sening natijalaring", totalXP:"Jami XP",
+    wordsLearned:"O‘rganilgan so‘zlar", correctAnswers:"To‘g‘ri javoblar", learning:"O‘rganish",
+    vocabDesc:"Yangi inglizcha so‘zlar", grammarDesc:"Grammatika darslari", quizDesc:"Bilimingni tekshir",
+    speakingDesc:"Talaffuzni mashq qil", teacherDesc:"Premium ovozli ustoz",
+    wordsSubtitle:"Inglizcha so‘zlarni o‘rgan", search:"So‘z qidirish..."
+  },
+  ru: {
+    heroText:"Изучай английский, запоминай слова и создавай своё будущее.",
+    start:"Начать обучение →", yourProgress:"Твой прогресс", totalXP:"Всего XP",
+    wordsLearned:"Выученные слова", correctAnswers:"Правильные ответы", learning:"Обучение",
+    vocabDesc:"Новые английские слова", grammarDesc:"Уроки грамматики", quizDesc:"Проверь знания",
+    speakingDesc:"Практика произношения", teacherDesc:"Премиум голосовой учитель",
+    wordsSubtitle:"Изучай английские слова", search:"Поиск слов..."
+  },
+  tr: {
+    heroText:"İngilizce öğren, yeni kelimeler ezberle ve geleceğini oluştur.",
+    start:"Öğrenmeye başla →", yourProgress:"İlerlemen", totalXP:"Toplam XP",
+    wordsLearned:"Öğrenilen kelimeler", correctAnswers:"Doğru cevaplar", learning:"Öğrenme",
+    vocabDesc:"Yeni İngilizce kelimeler", grammarDesc:"Dil bilgisi dersleri", quizDesc:"Bilgini test et",
+    speakingDesc:"Telaffuz çalış", teacherDesc:"Premium sesli öğretmen",
+    wordsSubtitle:"İngilizce kelimeler öğren", search:"Kelime ara..."
+  }
+};
+
+
+
+const UI2_KEYS = ["nHome","nWords","nGrammar","nQuiz","sSpeak","nAI","nRating","nProfile","nSpeak","qQuestion","qMean","qNext","qFinish","qCorrect","qWrong","qScore","qAgain","sListen","sHint","sSaid","sMatch","rNick","rSave","pReset"];
+const UI2 = {
+  en:["Home","Words","Grammar","Quiz","Speak","AI","Rating","Profile","Speaking","Question","What does '{w}' mean?","Next →","Finish","Correct! +10 XP 🎉","Not quite. The correct answer is highlighted.","Score","Play again ↺","Listen","Listen to the sentence and repeat it.","You said","Match","Nickname","Save","Reset progress"],
+  uz:["Bosh","So‘zlar","Grammatika","Test","Gapir","AI","Reyting","Profil","Gapirish mashqi","Savol","'{w}' so‘zi nimani anglatadi?","Keyingi →","Tugatish","To‘g‘ri! +10 XP 🎉","Unchalik emas. To‘g‘ri javob belgilangan.","Natija","Qayta o‘ynash ↺","Eshitish","Jumlani eshiting va takrorlang.","Siz aytdingiz","Moslik","Taxallus","Saqlash","Natijalarni tiklash"],
+  ru:["Главная","Слова","Грамматика","Тест","Говорить","ИИ","Рейтинг","Профиль","Говорение","Вопрос","Что означает '{w}'?","Далее →","Завершить","Верно! +10 XP 🎉","Не совсем. Правильный ответ выделен.","Результат","Играть снова ↺","Слушать","Послушай предложение и повтори.","Ты сказал","Совпадение","Ник","Сохранить","Сбросить прогресс"],
+  tr:["Ana sayfa","Kelimeler","Dilbilgisi","Test","Konuş","YZ","Sıralama","Profil","Konuşma","Soru","'{w}' ne demek?","İleri →","Bitir","Doğru! +10 XP 🎉","Pek değil. Doğru cevap işaretlendi.","Skor","Tekrar oyna ↺","Dinle","Cümleyi dinle ve tekrar et.","Dediğin","Eşleşme","Takma ad","Kaydet","İlerlemeyi sıfırla"],
+  ar:["الرئيسية","الكلمات","القواعد","اختبار","تحدّث","الذكاء","الترتيب","الملف","المحادثة","سؤال","ماذا تعني '{w}'؟","التالي ←","إنهاء","صحيح! +10 XP 🎉","ليس تماماً. الإجابة الصحيحة مظلّلة.","النتيجة","العب مجدداً ↺","استمع","استمع إلى الجملة وكررها.","قلت","التطابق","الاسم المستعار","حفظ","إعادة ضبط التقدم"],
+  kk:["Басты бет","Сөздер","Грамматика","Тест","Сөйле","ЖИ","Рейтинг","Профиль","Сөйлеу","Сұрақ","'{w}' нені білдіреді?","Келесі →","Аяқтау","Дұрыс! +10 XP 🎉","Дәл емес. Дұрыс жауап белгіленген.","Нәтиже","Қайта ойнау ↺","Тыңдау","Сөйлемді тыңдап, қайталаңыз.","Сіз айттыңыз","Сәйкестік","Лақап ат","Сақтау","Прогресті тазалау"],
+  ky:["Башкы бет","Сөздөр","Грамматика","Тест","Сүйлө","ЖИ","Рейтинг","Профиль","Сүйлөө","Суроо","'{w}' эмнени билдирет?","Кийинки →","Аяктоо","Туура! +10 XP 🎉","Так эмес. Туура жооп белгиленди.","Жыйынтык","Кайра ойноо ↺","Угуу","Сүйлөмдү угуп, кайталаңыз.","Сиз айттыңыз","Дал келүү","Лакап ат","Сактоо","Прогрессти тазалоо"],
+  tg:["Асосӣ","Калимаҳо","Грамматика","Тест","Гап зан","АИ","Рейтинг","Профил","Гуфтор","Савол","'{w}' чӣ маъно дорад?","Баъдӣ →","Анҷом","Дуруст! +10 XP 🎉","Не чандон. Ҷавоби дуруст ишора шудааст.","Натиҷа","Бозии нав ↺","Гӯш кардан","Ҷумларо гӯш карда, такрор кунед.","Шумо гуфтед","Мувофиқат","Лақаб","Захира","Барқарор кардани пешрафт"],
+  fr:["Accueil","Mots","Grammaire","Quiz","Parler","IA","Classement","Profil","Expression orale","Question","Que signifie « {w} » ?","Suivant →","Terminer","Correct ! +10 XP 🎉","Pas tout à fait. La bonne réponse est en évidence.","Score","Rejouer ↺","Écouter","Écoute la phrase et répète-la.","Tu as dit","Correspondance","Pseudo","Enregistrer","Réinitialiser la progression"],
+  de:["Start","Wörter","Grammatik","Quiz","Sprechen","KI","Rangliste","Profil","Sprechtraining","Frage","Was bedeutet „{w}“?","Weiter →","Beenden","Richtig! +10 XP 🎉","Nicht ganz. Die richtige Antwort ist markiert.","Ergebnis","Nochmal spielen ↺","Anhören","Höre den Satz und sprich ihn nach.","Du hast gesagt","Übereinstimmung","Spitzname","Speichern","Fortschritt zurücksetzen"],
+  es:["Inicio","Palabras","Gramática","Quiz","Hablar","IA","Ranking","Perfil","Expresión oral","Pregunta","¿Qué significa «{w}»?","Siguiente →","Terminar","¡Correcto! +10 XP 🎉","No exactamente. La respuesta correcta está resaltada.","Puntuación","Jugar de nuevo ↺","Escuchar","Escucha la frase y repítela.","Dijiste","Coincidencia","Apodo","Guardar","Reiniciar progreso"],
+  it:["Home","Parole","Grammatica","Quiz","Parla","IA","Classifica","Profilo","Conversazione","Domanda","Cosa significa «{w}»?","Avanti →","Termina","Corretto! +10 XP 🎉","Non proprio. La risposta giusta è evidenziata.","Punteggio","Gioca ancora ↺","Ascolta","Ascolta la frase e ripetila.","Hai detto","Corrispondenza","Soprannome","Salva","Azzera i progressi"],
+  zh:["首页","单词","语法","测验","开口说","AI","排行榜","我的","口语","问题","“{w}”是什么意思？","下一题 →","完成","正确！+10 XP 🎉","不太对。正确答案已标出。","得分","再玩一次 ↺","听","听这个句子并跟读。","你说的是","匹配度","昵称","保存","重置进度"],
+  ja:["ホーム","単語","文法","クイズ","話す","AI","ランキング","プロフィール","スピーキング","問題","「{w}」の意味は？","次へ →","終了","正解！+10 XP 🎉","惜しい。正解がハイライトされています。","スコア","もう一度 ↺","聞く","文を聞いて繰り返してください。","あなたの発言","一致度","ニックネーム","保存","進捗をリセット"],
+  ko:["홈","단어","문법","퀴즈","말하기","AI","랭킹","프로필","스피킹","문제","'{w}'의 뜻은?","다음 →","완료","정답! +10 XP 🎉","아쉬워요. 정답이 표시되었습니다.","점수","다시 하기 ↺","듣기","문장을 듣고 따라 말해 보세요.","내가 말한 것","일치도","닉네임","저장","진행 상황 초기화"],
+  hi:["होम","शब्द","व्याकरण","क्विज़","बोलें","AI","रैंकिंग","प्रोफ़ाइल","स्पीकिंग","प्रश्न","'{w}' का क्या अर्थ है?","अगला →","समाप्त","सही! +10 XP 🎉","बिल्कुल नहीं। सही उत्तर चिह्नित है।","स्कोर","फिर खेलें ↺","सुनें","वाक्य सुनें और दोहराएँ।","आपने कहा","मिलान","उपनाम","सहेजें","प्रगति रीसेट करें"],
+  pt:["Início","Palavras","Gramática","Quiz","Falar","IA","Ranking","Perfil","Conversação","Pergunta","O que significa «{w}»?","Próxima →","Concluir","Correto! +10 XP 🎉","Quase. A resposta certa está destacada.","Pontuação","Jogar de novo ↺","Ouvir","Ouça a frase e repita.","Você disse","Correspondência","Apelido","Salvar","Redefinir progresso"],
+  id:["Beranda","Kata","Tata bahasa","Kuis","Bicara","AI","Peringkat","Profil","Berbicara","Pertanyaan","Apa arti '{w}'?","Berikutnya →","Selesai","Benar! +10 XP 🎉","Belum tepat. Jawaban benar ditandai.","Skor","Main lagi ↺","Dengarkan","Dengarkan kalimat dan ulangi.","Kamu bilang","Kecocokan","Nama panggilan","Simpan","Atur ulang kemajuan"]
+};
+function T(k) {
+  const i = UI2_KEYS.indexOf(k);
+  const a = UI2[currentLang()] || UI2.en;
+  return a[i] || UI2.en[i];
+}
+
+/* ---------- Qo'shimcha tillar ---------- */
+const EXTRA_KEYS = ["heroText","start","yourProgress","totalXP","wordsLearned","correctAnswers","learning","vocabDesc","grammarDesc","quizDesc","speakingDesc","teacherDesc","wordsSubtitle","search"];
+const EXTRA_UI = {
+  kk:["Ағылшын тілін үйреніп, жаңа сөздерді жаттап, болашағыңды құр.","Оқуды бастау →","Сенің нәтижелерің","Барлық XP","Үйренген сөздер","Дұрыс жауаптар","Оқу","Жаңа ағылшын сөздері","Грамматика сабақтары","Біліміңді тексер","Айтылымды жаттықтыр","Премиум дауыстық ұстаз","Ағылшын сөздерін үйрен","Сөз іздеу..."],
+  ky:["Англис тилин үйрөнүп, жаңы сөздөрдү жаттап, келечегиңди түз.","Окууну баштоо →","Сенин жыйынтыгың","Жалпы XP","Үйрөнгөн сөздөр","Туура жооптор","Окуу","Жаңы англисче сөздөр","Грамматика сабактары","Билимиңди текшер","Айтылышты машыктыр","Премиум үн менен окутуучу","Англисче сөздөрдү үйрөн","Сөз издөө..."],
+  tg:["Забони англисиро омӯз, калимаҳои нав ёд гир ва ояндаатро бисоз.","Оғози омӯзиш →","Натиҷаҳои ту","Ҳамагӣ XP","Калимаҳои омӯхташуда","Ҷавобҳои дуруст","Омӯзиш","Калимаҳои нави англисӣ","Дарсҳои грамматика","Дониши худро санҷ","Талаффузро машқ кун","Устоди овозии премиум","Калимаҳои англисиро омӯз","Ҷустуҷӯи калима..."],
+  ar:["تعلّم الإنجليزية، واحفظ كلمات جديدة، وابنِ مستقبلك.","ابدأ التعلم ←","تقدمك","إجمالي XP","الكلمات المتعلَّمة","الإجابات الصحيحة","التعلم","كلمات إنجليزية جديدة","دروس القواعد","اختبر معلوماتك","تدرّب على النطق","معلم صوتي مميز","تعلّم المفردات الإنجليزية","ابحث عن كلمة..."],
+  fr:["Apprends l'anglais, mémorise de nouveaux mots et construis ton avenir.","Commencer à apprendre →","Tes progrès","XP total","Mots appris","Bonnes réponses","Apprentissage","Nouveaux mots anglais","Leçons de grammaire","Teste tes connaissances","Travaille ta prononciation","Tuteur vocal premium","Apprends le vocabulaire anglais","Rechercher un mot..."],
+  de:["Lerne Englisch, merke dir neue Wörter und gestalte deine Zukunft.","Jetzt lernen →","Dein Fortschritt","Gesamt-XP","Gelernte Wörter","Richtige Antworten","Lernen","Neue englische Wörter","Grammatiklektionen","Teste dein Wissen","Aussprache üben","Premium-Sprachlehrer","Englische Vokabeln lernen","Wörter suchen..."],
+  es:["Aprende inglés, memoriza palabras nuevas y crea tu futuro.","Empezar a aprender →","Tu progreso","XP total","Palabras aprendidas","Respuestas correctas","Aprendizaje","Nuevas palabras en inglés","Lecciones de gramática","Pon a prueba tus conocimientos","Practica la pronunciación","Tutor de voz premium","Aprende vocabulario en inglés","Buscar palabras..."],
+  it:["Impara l'inglese, memorizza nuove parole e costruisci il tuo futuro.","Inizia a imparare →","I tuoi progressi","XP totali","Parole imparate","Risposte corrette","Apprendimento","Nuove parole inglesi","Lezioni di grammatica","Metti alla prova le tue conoscenze","Esercita la pronuncia","Tutor vocale premium","Impara il vocabolario inglese","Cerca parole..."],
+  zh:["学习英语，记住新单词，创造你的未来。","开始学习 →","你的进度","总经验值","已学单词","正确答案","学习","学习新的英语单词","语法课程","测试你的知识","练习发音","高级语音导师","学习英语词汇","搜索单词..."],
+  ja:["英語を学び、新しい単語を覚え、未来をつくろう。","学習を始める →","あなたの進捗","合計XP","覚えた単語","正解数","学習","新しい英単語","文法レッスン","知識をテスト","発音を練習","プレミアム音声講師","英単語を学ぼう","単語を検索..."],
+  ko:["영어를 배우고, 새 단어를 외우고, 미래를 만들어 보세요.","학습 시작하기 →","나의 진행 상황","총 XP","배운 단어","정답 수","학습","새로운 영어 단어","문법 수업","지식 테스트","발음 연습","프리미엄 음성 튜터","영어 어휘 배우기","단어 검색..."],
+  hi:["अंग्रेज़ी सीखो, नए शब्द याद करो और अपना भविष्य बनाओ।","सीखना शुरू करें →","आपकी प्रगति","कुल XP","सीखे गए शब्द","सही उत्तर","सीखना","नए अंग्रेज़ी शब्द","व्याकरण के पाठ","अपना ज्ञान परखें","उच्चारण का अभ्यास करें","प्रीमियम वॉइस ट्यूटर","अंग्रेज़ी शब्दावली सीखें","शब्द खोजें..."],
+  pt:["Aprenda inglês, memorize novas palavras e crie seu futuro.","Começar a aprender →","Seu progresso","XP total","Palavras aprendidas","Respostas corretas","Aprendizado","Novas palavras em inglês","Aulas de gramática","Teste seus conhecimentos","Pratique a pronúncia","Tutor de voz premium","Aprenda vocabulário em inglês","Buscar palavras..."],
+  id:["Belajar bahasa Inggris, hafalkan kata baru, dan ciptakan masa depanmu.","Mulai belajar →","Kemajuanmu","Total XP","Kata dipelajari","Jawaban benar","Belajar","Kata Inggris baru","Pelajaran tata bahasa","Uji pengetahuanmu","Latih pengucapan","Tutor suara premium","Pelajari kosakata Inggris","Cari kata..."]
+};
+Object.keys(EXTRA_UI).forEach(l => {
+  translations[l] = Object.fromEntries(EXTRA_KEYS.map((k, i) => [k, EXTRA_UI[l][i]]));
+});
+
+/* So'z tarjimalari: words massividagi tartib bilan bir xil */
+const EXTRA_WORDS = {
+  kk:["Алма","Кітап","Су","Үй","Дос","Мектеп","Әдемі","Үйрену","Бақытты","Болашақ","Арман","Білім","Компьютер","Тіл","Табыс","Жақсарту","Саяхаттау","Қиындық","Мүмкіндік","Сенім"],
+  ky:["Алма","Китеп","Суу","Үй","Дос","Мектеп","Кооз","Үйрөнүү","Бактылуу","Келечек","Кыял","Билим","Компьютер","Тил","Ийгилик","Жакшыртуу","Саякаттоо","Кыйынчылык","Мүмкүнчүлүк","Ишеним"],
+  tg:["Себ","Китоб","Об","Хона","Дӯст","Мактаб","Зебо","Омӯхтан","Хушбахт","Оянда","Орзу","Дониш","Компютер","Забон","Муваффақият","Беҳтар кардан","Сафар кардан","Мушкилӣ","Имконият","Эътимод"],
+  ar:["تفاحة","كتاب","ماء","منزل","صديق","مدرسة","جميل","يتعلّم","سعيد","مستقبل","حلم","معرفة","حاسوب","لغة","نجاح","يحسّن","يسافر","تحدٍّ","فرصة","ثقة"],
+  fr:["Pomme","Livre","Eau","Maison","Ami","École","Beau","Apprendre","Heureux","Avenir","Rêve","Connaissance","Ordinateur","Langue","Succès","Améliorer","Voyager","Défi","Opportunité","Confiance"],
+  de:["Apfel","Buch","Wasser","Haus","Freund","Schule","Schön","Lernen","Glücklich","Zukunft","Traum","Wissen","Computer","Sprache","Erfolg","Verbessern","Reisen","Herausforderung","Gelegenheit","Selbstvertrauen"],
+  es:["Manzana","Libro","Agua","Casa","Amigo","Escuela","Hermoso","Aprender","Feliz","Futuro","Sueño","Conocimiento","Computadora","Idioma","Éxito","Mejorar","Viajar","Desafío","Oportunidad","Confianza"],
+  it:["Mela","Libro","Acqua","Casa","Amico","Scuola","Bello","Imparare","Felice","Futuro","Sogno","Conoscenza","Computer","Lingua","Successo","Migliorare","Viaggiare","Sfida","Opportunità","Fiducia"],
+  zh:["苹果","书","水","房子","朋友","学校","美丽的","学习","快乐的","未来","梦想","知识","电脑","语言","成功","提高","旅行","挑战","机会","自信"],
+  ja:["りんご","本","水","家","友達","学校","美しい","学ぶ","幸せな","未来","夢","知識","コンピューター","言語","成功","改善する","旅行する","挑戦","機会","自信"],
+  ko:["사과","책","물","집","친구","학교","아름다운","배우다","행복한","미래","꿈","지식","컴퓨터","언어","성공","향상시키다","여행하다","도전","기회","자신감"],
+  hi:["सेब","किताब","पानी","घर","दोस्त","स्कूल","सुंदर","सीखना","खुश","भविष्य","सपना","ज्ञान","कंप्यूटर","भाषा","सफलता","सुधारना","यात्रा करना","चुनौती","अवसर","आत्मविश्वास"],
+  pt:["Maçã","Livro","Água","Casa","Amigo","Escola","Bonito","Aprender","Feliz","Futuro","Sonho","Conhecimento","Computador","Idioma","Sucesso","Melhorar","Viajar","Desafio","Oportunidade","Confiança"],
+  id:["Apel","Buku","Air","Rumah","Teman","Sekolah","Cantik","Belajar","Bahagia","Masa depan","Mimpi","Pengetahuan","Komputer","Bahasa","Sukses","Meningkatkan","Bepergian","Tantangan","Peluang","Percaya diri"]
+};
+
+/* Tanlangan tilda so'z tarjimasi */
+function wt(w) {
+  const lang = currentLang();
+  if (lang === "ru") return w[2];
+  if (EXTRA_WORDS[lang]) return EXTRA_WORDS[lang][words.indexOf(w)] || w[1];
+  return w[1];
+}
+
+const langSelect = document.getElementById("languageSelect");
+const RTL = ["ar"];
+
+function currentLang() { return langSelect.value; }
+
+function translatePage() {
+  const lang = currentLang();
+  /* Tarjimasi yo'q kalitlar inglizchaga tushadi (oldin eski til matni qolib ketardi) */
+  const t = Object.assign({}, translations.en, translations[lang] || {});
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+  });
+
+  document.getElementById("wordSearch").placeholder = t.search;
+  document.querySelectorAll(".uzline").forEach(el => el.classList.toggle("hidden", lang !== "uz"));
+  document.querySelectorAll("[data-t2]").forEach(el => { el.textContent = T(el.dataset.t2); });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL.includes(lang) ? "rtl" : "ltr";
+  save("zorvexLanguage", lang);
+
+  renderWords();   /* so'z tarjimalari til o'zgarganda yangilansin */
+  renderQuiz();
+}
+
+(function initLang() {
+  const saved = store("zorvexLanguage", "uz");
+  if ([...langSelect.options].some(o => o.value === saved)) langSelect.value = saved;
+})();
+langSelect.addEventListener("change", translatePage);
+
+/* ---------- Sahifalar ---------- */
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === page);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (page === "rating") loadRating();
+}
+
+/* ---------- Progress ---------- */
+let xp = Number(store("zorvexXP", 0)) || 0;
+let learned = store("zorvexLearned", []);
+if (!Array.isArray(learned)) learned = [];
+let correct = Number(store("zorvexCorrect", 0)) || 0;
+
+function saveProgress() {
+  save("zorvexXP", xp);
+  save("zorvexLearned", learned);
+  save("zorvexCorrect", correct);
+  updateStats();
+  syncScore();
+}
+
+function updateStats() {
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("statXP").textContent = xp;
+  document.getElementById("statWords").textContent = learned.length;
+  document.getElementById("statCorrect").textContent = correct;
+  document.getElementById("profileXP").textContent = xp;
+  document.getElementById("profileWords").textContent = learned.length;
+  document.getElementById("profileProgress").style.width =
+    Math.min(100, Math.round(learned.length / words.length * 100)) + "%";
+}
+
+function resetProgress() {
+  if (!confirm("Barcha natijalar o‘chiriladi. Davom etasizmi?")) return;
+  xp = 0; learned = []; correct = 0;
+  saveProgress();
+  renderWords();
+  startQuiz();
+}
+
+/* ---------- Rating ---------- */
+let nick = store("zorvexNick", "");
+let syncTimer = null;
+
+function syncScore() {
+  if (!nick) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    try {
+      await fetch(API.score, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: nick, xp })
+      });
+    } catch (e) {}
+  }, 2000);
+}
+
+function saveNick() {
+  const v = document.getElementById("nickInput").value.trim().slice(0, 20);
+  const st = document.getElementById("ratingStatus");
+  if (v.length < 2) { st.textContent = "Kamida 2 ta belgi yozing."; return; }
+  nick = v;
+  save("zorvexNick", nick);
+  syncScore();
+  loadRating();
+}
+
+async function loadRating() {
+  const list = document.getElementById("ratingList");
+  const st = document.getElementById("ratingStatus");
+  document.getElementById("nickInput").value = nick;
+  list.innerHTML = "<p>Loading...</p>";
+
+  let players = null;
+  try {
+    const r = await fetch(API.leaderboard, { credentials: "include" });
+    if (!r.ok) throw new Error("server");
+    players = (await r.json()).players;
+    st.textContent = "";
+  } catch (e) {
+    st.textContent = "Reyting serveri hali ulanmagan. Hozircha faqat sizning natijangiz ko‘rinadi.";
+  }
+
+  if (!Array.isArray(players)) players = nick ? [{ name: nick, xp }] : [];
+  players = players.slice().sort((a, b) => b.xp - a.xp).slice(0, 20);
+
+  const medals = ["🥇", "🥈", "🥉"];
+  let html = players.map((p, i) => `
+    <div class="word-row" ${p.name === nick ? 'style="color:var(--purple2)"' : ""}>
+      <b>${medals[i] || (i + 1) + "."} ${esc(p.name)}</b>
+      <b>${esc(p.xp)} XP</b>
+    </div>`).join("");
+
+  if (nick && !players.some(p => p.name === nick)) {
+    html += `<div class="word-row" style="color:var(--purple2)"><b>You: ${esc(nick)}</b><b>${xp} XP</b></div>`;
+  }
+  if (!nick) html = "<p>Reytingda qatnashish uchun nickname yozing.</p>" + html;
+
+  list.innerHTML = html || "<p>No players yet.</p>";
+}
+
+/* ---------- Vocabulary ---------- */
+const words = [
+  ["Apple","Olma","Яблоко"],["Book","Kitob","Книга"],["Water","Suv","Вода"],
+  ["House","Uy","Дом"],["Friend","Do‘st","Друг"],["School","Maktab","Школа"],
+  ["Beautiful","Chiroyli","Красивый"],["Learn","O‘rganmoq","Учить"],
+  ["Happy","Baxtli","Счастливый"],["Future","Kelajak","Будущее"],
+  ["Dream","Orzu","Мечта"],["Knowledge","Bilim","Знание"],
+  ["Computer","Kompyuter","Компьютер"],["Language","Til","Язык"],
+  ["Success","Muvaffaqiyat","Успех"],["Improve","Yaxshilamoq","Улучшать"],
+  ["Travel","Sayohat qilmoq","Путешествовать"],["Challenge","Qiyinchilik","Испытание"],
+  ["Opportunity","Imkoniyat","Возможность"],["Confidence","Ishonch","Уверенность"]
+];
+
+/* Rus tilida — ruscha, boshqa tillarda — o'zbekcha tarjima */
+
+function renderWords() {
+  const query = document.getElementById("wordSearch").value.trim().toLowerCase();
+  const filtered = words.filter(w => w.join(" ").toLowerCase().includes(query));
+
+  document.getElementById("wordList").innerHTML = filtered.map(w => {
+    const isLearned = learned.includes(w[0]);
+    return `
+      <div class="word-row">
+        <div><b>${esc(w[0])}</b><small>${esc(wt(w))}</small></div>
+        <div class="word-actions">
+          <button class="btn secondary small" data-speak="${esc(w[0])}" aria-label="Listen">🔊</button>
+          <button class="btn small" data-learn="${esc(w[0])}" ${isLearned ? "disabled" : ""}>${isLearned ? "✓" : "+10 XP"}</button>
+        </div>
+      </div>`;
+  }).join("") || "<p>No words found.</p>";
+}
+
+document.getElementById("wordList").addEventListener("click", e => {
+  const speak = e.target.closest("[data-speak]");
+  const learn = e.target.closest("[data-learn]");
+  if (speak) speakText(speak.dataset.speak);
+  if (learn) learnWord(learn.dataset.learn);
+});
+
+function learnWord(word) {
+  if (learned.includes(word)) return;
+  learned.push(word);
+  xp += 10;
+  saveProgress();
+  renderWords();
+}
+
+/* ---------- Quiz (so'zlardan avtomatik, aralashtirilgan) ---------- */
+let round = [], quizIndex = 0, quizScore = 0, quizAnswered = false, quizOpts = [];
+
+function startQuiz() {
+  round = shuffle(words).slice(0, 10);
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  if (!round.length) { startQuiz(); return; }
+
+  const countEl = document.getElementById("quizCount");
+  const qEl = document.getElementById("quizQuestion");
+  const optsEl = document.getElementById("quizOptions");
+  const fb = document.getElementById("quizFeedback");
+  const nextBtn = document.getElementById("nextQuiz");
+
+  if (quizIndex >= round.length) {
+    countEl.textContent = "🏁";
+    qEl.textContent = `${T("qScore")}: ${quizScore} / ${round.length}`;
+    optsEl.innerHTML = "";
+    fb.textContent = quizScore >= 8 ? "🏆" : "💪";
+    nextBtn.textContent = T("qAgain");
+    nextBtn.disabled = false;
+    return;
+  }
+
+  const w = round[quizIndex];
+  const others = shuffle(words.filter(x => x[0] !== w[0])).slice(0, 3);
+  if (!quizAnswered || !quizOpts.length || quizOpts.__for !== quizIndex) {
+    quizOpts = shuffle([w, ...others]);
+    quizOpts.__for = quizIndex;
+    quizAnswered = false;
+  }
+
+  countEl.textContent = `${T("qQuestion")} ${quizIndex + 1} / ${round.length}`;
+  qEl.textContent = T("qMean").replace("{w}", w[0]);
+  fb.textContent = "";
+  nextBtn.textContent = quizIndex === round.length - 1 ? T("qFinish") : T("qNext");
+  nextBtn.disabled = true;
+
+  optsEl.innerHTML = quizOpts.map((o, i) =>
+    `<button class="quiz-option" data-i="${i}">${esc(wt(o))}</button>`).join("");
+}
+
+document.getElementById("quizOptions").addEventListener("click", e => {
+  const btn = e.target.closest(".quiz-option");
+  if (btn) answerQuiz(Number(btn.dataset.i), btn);
+});
+
+function answerQuiz(i) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const w = round[quizIndex];
+  const buttons = [...document.querySelectorAll(".quiz-option")];
+  const rightIdx = quizOpts.findIndex(o => o[0] === w[0]);
+  const fb = document.getElementById("quizFeedback");
+
+  buttons.forEach(b => b.disabled = true);
+  buttons[rightIdx].classList.add("right");
+
+  if (i === rightIdx) {
+    fb.textContent = T("qCorrect");
+    xp += 10; correct++; quizScore++;
+    saveProgress();
+  } else {
+    buttons[i].classList.add("wrong");
+    fb.textContent = T("qWrong");
+  }
+  document.getElementById("nextQuiz").disabled = false;
+}
+
+function nextQuestion() {
+  if (quizIndex >= round.length) { startQuiz(); return; }
+  quizIndex++;
+  quizAnswered = false;
+  quizOpts = [];
+  renderQuiz();
+}
+
+/* ---------- Speaking ---------- */
+const speakingSentences = [
+  "Hello, how are you?",
+  "My name is Alex.",
+  "I am learning English.",
+  "What is your favorite hobby?",
+  "I want to speak English fluently."
+];
+let speakingIndex = 0;
+const speakingRewarded = new Set();
+
+function nextSpeaking() {
+  speakingIndex = (speakingIndex + 1) % speakingSentences.length;
+  document.getElementById("speakingText").textContent = speakingSentences[speakingIndex];
+  document.getElementById("speakingStatus").textContent = "";
+}
+
+let enVoice = null;
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const v = window.speechSynthesis.getVoices();
+  enVoice = v.find(x => x.lang === "en-US") || v.find(x => x.lang && x.lang.startsWith("en")) || null;
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+/* Zaxira: brauzerda ovoz dvigateli bo'lmasa (masalan, Acode WebView), internet orqali */
+let fallbackAudio = null;
+function speakFallback(text) {
+  try {
+    if (fallbackAudio) fallbackAudio.pause();
+    fallbackAudio = new Audio(
+      "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=" + encodeURIComponent(text)
+    );
+    fallbackAudio.play().catch(() => alert("Ovoz chiqmadi. Internet va telefon ovozini tekshiring."));
+  } catch (e) {}
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) { speakFallback(text); return; }
+  const synth = window.speechSynthesis;
+  synth.cancel();
+
+  /* cancel() dan keyin darhol speak() ba'zi telefonlarda ovozni yutib yuboradi */
+  setTimeout(() => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    if (enVoice) u.voice = enVoice;
+
+    let started = false, fell = false;
+    const fb = () => { if (!started && !fell) { fell = true; speakFallback(text); } };
+    u.onstart = () => { started = true; };
+    u.onerror = fb;
+
+    synth.resume();
+    synth.speak(u);
+    setTimeout(() => { if (!started && !synth.speaking) fb(); }, 1500);
+  }, 100);
+}
+
+function normalize(s) {
+  return s.toLowerCase().replace(/[^a-z0-9\s']/g, "").replace(/\s+/g, " ").trim();
+}
+
+/* So'zlar bo'yicha o'xshashlik (%) */
+function similarity(said, expected) {
+  const a = normalize(said).split(" ").filter(Boolean);
+  const b = normalize(expected).split(" ").filter(Boolean);
+  if (!b.length) return 0;
+  const pool = a.slice();
+  let hit = 0;
+  b.forEach(w => {
+    const k = pool.indexOf(w);
+    if (k !== -1) { hit++; pool.splice(k, 1); }
+  });
+  return Math.round(hit / b.length * 100);
+}
+
+/* ---------- Premium ---------- */
+let premium = false;
+
+async function checkPremium() {
+  try {
+    const r = await fetch(API.premium, { credentials: "include" });
+    if (r.ok) {
+      const data = await r.json();
+      premium = data.premium === true;
+    }
+  } catch (e) { premium = false; }
+  updatePremiumUI();
+}
+
+function updatePremiumUI() {
+  document.getElementById("teacherLocked").classList.toggle("hidden", premium);
+  document.getElementById("teacherUnlocked").classList.toggle("hidden", !premium);
+  document.getElementById("profilePremium").textContent = premium ? "💎 Premium" : "🔒 Locked";
+}
+
+async function buyPremium() {
+  const status = document.getElementById("paymentStatus");
+  const btn = document.getElementById("buyBtn");
+  status.textContent = "...";
+  btn.disabled = true;
+
+  try {
+    const r = await fetch(API.payment, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product: "zorvex_premium" })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.message || "Payment error");
+
+    if (data.paymentUrl) {
+      window.location.href = data.paymentUrl;
+      return;
+    }
+    status.textContent = "Payment link was not returned.";
+  } catch (e) {
+    status.textContent = "Click hali serverga ulanmagan. Backend kerak.";
+  }
+  btn.disabled = false;
+}
+
+/* ---------- AI Teacher ---------- */
+const chatHistory = [];
+let sending = false;
+
+function addMessage(text, type) {
+  const chat = document.getElementById("chat");
+  const m = document.createElement("div");
+  m.className = "message " + type;
+  m.textContent = text;
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendMessage() {
+  if (!premium) { showPage("teacher"); return; }
+  if (sending) return;
+
+  const input = document.getElementById("teacherInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = "";
+  addMessage(text, "user");
+  chatHistory.push({ role: "user", content: text });
+
+  const status = document.getElementById("teacherStatus");
+  const sendBtn = document.getElementById("sendBtn");
+  status.textContent = "AI Teacher is thinking...";
+  sending = true;
+  sendBtn.disabled = true;
+
+  try {
+    const r = await fetch(API.teacher, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: text,
+        history: chatHistory.slice(-10),
+        language: "en"
+      })
+    });
+    if (!r.ok) throw new Error("AI server error");
+
+    const data = await r.json();
+    if (!data.reply) throw new Error("No reply");
+
+    chatHistory.push({ role: "assistant", content: data.reply });
+    addMessage(data.reply, "ai");
+    speakText(data.reply);
+    status.textContent = "";
+  } catch (e) {
+    addMessage("AI Teacher server is not connected yet. Connect your AI backend to enable real conversations.", "ai");
+    status.textContent = "AI backend required.";
+  }
+
+  sending = false;
+  sendBtn.disabled = false;
+}
+
+/* ---------- Mikrofon ---------- */
+let recognition = null;
+
+function startRecognition(mode) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert("Speech recognition is not supported. Try Chrome and allow microphone access.");
+    return;
+  }
+  if (recognition) { try { recognition.stop(); } catch (e) {} }
+  window.speechSynthesis && window.speechSynthesis.cancel();
+
+  recognition = new SR();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  const statusEl = document.getElementById(mode === "teacher" ? "teacherStatus" : "speakingStatus");
+  statusEl.textContent = "Listening...";
+
+  recognition.onresult = e => {
+    const text = e.results[0][0].transcript;
+
+    if (mode === "teacher") {
+      document.getElementById("teacherInput").value = text;
+      sendMessage();
+      return;
+    }
+
+    const expected = document.getElementById("speakingText").textContent;
+    const score = similarity(text, expected);
+    let msg = `${T("sSaid")}: ${text}\n${expected}\n${T("sMatch")}: ${score}%`;
+
+    if (score >= 80) {
+      msg += " ✅ Great!";
+      if (!speakingRewarded.has(speakingIndex)) {
+        speakingRewarded.add(speakingIndex);
+        xp += 5;
+        saveProgress();
+        msg += " +5 XP";
+      }
+    } else {
+      msg += " — try again 🔁";
+    }
+    statusEl.textContent = msg;
+  };
+
+  recognition.onerror = () => { statusEl.textContent = "Microphone error. Check permissions."; };
+  recognition.onend = () => {
+    if (statusEl.textContent === "Listening...") statusEl.textContent = "";
+  };
+
+  recognition.start();
+}
+
+function stopRecognition() {
+  if (recognition) { try { recognition.stop(); } catch (e) {} }
+  document.getElementById("teacherStatus").textContent = "Microphone stopped.";
+}
+
+/* ---------- Boshlash ---------- */
+startQuiz();
+translatePage();
+updateStats();
+checkPremium();
+
+/* ---------- 3D globus ---------- */
+function initGlobe() {
+  const box = document.getElementById("globe");
+  const hero = box.parentElement;
+  const btn = document.getElementById("gToggle");
+  if (typeof THREE === "undefined") { btn.classList.add("hidden"); return; }
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true }); }
+  catch (e) { btn.classList.add("hidden"); return; }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  box.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  cam.position.z = 6;
+
+  const globe = new THREE.Group();
+  scene.add(globe);
+
+  globe.add(new THREE.Mesh(
+    new THREE.SphereGeometry(1.75, 32, 32),
+    new THREE.MeshBasicMaterial({ color: 0x1b1030, transparent: true, opacity: 0.85 })
+  ));
+  globe.add(new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.8, 3),
+    new THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true, transparent: true, opacity: 0.35 })
+  ));
+
+  /* globus sirtidagi nuqtalar */
+  const N = 500, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, k = Math.sqrt(1 - u * u);
+    pos.set([1.85 * k * Math.cos(t), 1.85 * u, 1.85 * k * Math.sin(t)], i * 3);
+  }
+  const dotsGeo = new THREE.BufferGeometry();
+  dotsGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  globe.add(new THREE.Points(dotsGeo, new THREE.PointsMaterial({ color: 0xe9c8ff, size: 0.045 })));
+
+  /* orbita va yo'ldoshlar */
+  const orbit = new THREE.Group();
+  orbit.rotation.x = Math.PI / 2.4;
+  orbit.add(new THREE.Mesh(
+    new THREE.TorusGeometry(2.6, 0.012, 8, 120),
+    new THREE.MeshBasicMaterial({ color: 0xc084fc })
+  ));
+  for (let i = 0; i < 3; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    const a = i * Math.PI * 2 / 3;
+    m.position.set(2.6 * Math.cos(a), 2.6 * Math.sin(a), 0);
+    orbit.add(m);
+  }
+  scene.add(orbit);
+
+  /* yulduzlar */
+  const SN = 350, sp = new Float32Array(SN * 3);
+  for (let i = 0; i < SN; i++) {
+    const r = 4 + Math.random() * 5, u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, k = Math.sqrt(1 - u * u);
+    sp.set([r * k * Math.cos(t), r * u, r * k * Math.sin(t)], i * 3);
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xc084fc, size: 0.03, transparent: true, opacity: 0.8 }));
+  scene.add(stars);
+
+  function resize() {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+  }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(box);
+  window.addEventListener("resize", resize);
+  resize();
+
+  /* barmoq/sichqoncha bilan aylantirish */
+  let drag = false, lx = 0, ly = 0, vx = 0;
+  hero.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    drag = true; lx = e.clientX; ly = e.clientY;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!drag) return;
+    vx = (e.clientX - lx) * 0.01;
+    globe.rotation.y += vx;
+    globe.rotation.x = Math.max(-1, Math.min(1, globe.rotation.x + (e.clientY - ly) * 0.005));
+    lx = e.clientX; ly = e.clientY;
+  });
+  window.addEventListener("pointerup", () => { drag = false; });
+
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let paused = calm;
+  btn.textContent = paused ? "▶ 3D" : "⏸ 3D";
+  btn.addEventListener("click", () => { paused = !paused; btn.textContent = paused ? "▶ 3D" : "⏸ 3D"; });
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    /* faqat bosh sahifa ko'rinib turganda hisoblaymiz (batareyani tejash) */
+    if (document.hidden || !document.getElementById("home").classList.contains("active")) return;
+    if (!paused && !drag) {
+      globe.rotation.y += 0.004 + vx * 0.5;
+      vx *= 0.95;
+      orbit.rotation.z += 0.006;
+      stars.rotation.y -= 0.0007;
+    }
+    renderer.render(scene, cam);
+  })();
+}
+initGlobe();
+</script>
+</body>
+</html>
