@@ -151,7 +151,7 @@ select{max-width:115px;padding:8px;font-size:12px}
     <div class="card feature" onclick="showPage('grammar')"><div class="card-icon">📝</div><h3><span data-t2="nGrammar">Grammar</span></h3><p data-i18n="grammarDesc">Grammatika darslari</p></div>
     <div class="card feature" onclick="showPage('quiz')"><div class="card-icon">🎯</div><h3><span data-t2="nQuiz">Quiz</span></h3><p data-i18n="quizDesc">Bilimingni tekshir</p></div>
     <div class="card feature" onclick="showPage('speaking')"><div class="card-icon">🎙️</div><h3><span data-t2="nSpeak">Speaking</span></h3><p data-i18n="speakingDesc">Talaffuzni mashq qil</p></div>
-    <div class="card feature" onclick="showPage('teacher')"><div class="card-icon">🤖</div><h3><span data-t2="nAI">AI Teacher</span></h3><p data-i18n="teacherDesc">Tekin ovozli ustoz</p><br><span class="premium-label">🔒 PREMIUM</span></div>
+    <div class="card feature" onclick="showPage('teacher')"><div class="card-icon">🤖</div><h3><span data-t2="nAI">AI Teacher</span></h3><p data-i18n="teacherDesc">Premium ovozli ustoz</p><br><span class="premium-label">🔒 PREMIUM</span></div>
   </div>
 </section>
 
@@ -255,7 +255,7 @@ select{max-width:115px;padding:8px;font-size:12px}
     <div class="progress"><div id="profileProgress"></div></div>
     <p style="margin-top:15px"><span data-i18n="totalXP">Total XP</span>: <b id="profileXP">0</b></p>
     <p style="margin-top:10px"><span data-i18n="wordsLearned">Words learned</span>: <b id="profileWords">0</b></p>
-    <p style="margin-top:10px">AI: <b id="profilePremium">🔒 Locked</b></p>
+    <p style="margin-top:10px">Premium: <b id="profilePremium">🔒 Locked</b></p>
     <button class="btn secondary small" style="margin-top:18px" onclick="resetProgress()">↺ <span data-t2="pReset">Reset progress</span></button>
   </div>
 </section>
@@ -314,7 +314,7 @@ const translations = {
     start:"Start learning →", yourProgress:"Your progress", totalXP:"Total XP",
     wordsLearned:"Words learned", correctAnswers:"Correct answers", learning:"Learning",
     vocabDesc:"Learn new English words", grammarDesc:"Grammar lessons", quizDesc:"Test your knowledge",
-    speakingDesc:"Practice pronunciation", teacherDesc:"Free voice tutor",
+    speakingDesc:"Practice pronunciation", teacherDesc:"Premium voice tutor",
     wordsSubtitle:"Learn English vocabulary", search:"Search words..."
   },
   uz: {
@@ -322,7 +322,7 @@ const translations = {
     start:"O‘rganishni boshlash →", yourProgress:"Sening natijalaring", totalXP:"Jami XP",
     wordsLearned:"O‘rganilgan so‘zlar", correctAnswers:"To‘g‘ri javoblar", learning:"O‘rganish",
     vocabDesc:"Yangi inglizcha so‘zlar", grammarDesc:"Grammatika darslari", quizDesc:"Bilimingni tekshir",
-    speakingDesc:"Talaffuzni mashq qil", teacherDesc:"Tekin ovozli ustoz",
+    speakingDesc:"Talaffuzni mashq qil", teacherDesc:"Premium ovozli ustoz",
     wordsSubtitle:"Inglizcha so‘zlarni o‘rgan", search:"So‘z qidirish..."
   },
   ru: {
@@ -330,7 +330,7 @@ const translations = {
     start:"Начать обучение →", yourProgress:"Твой прогресс", totalXP:"Всего XP",
     wordsLearned:"Выученные слова", correctAnswers:"Правильные ответы", learning:"Обучение",
     vocabDesc:"Новые английские слова", grammarDesc:"Уроки грамматики", quizDesc:"Проверь знания",
-    speakingDesc:"Практика произношения", teacherDesc:"Бесплатный голосовой учитель",
+    speakingDesc:"Практика произношения", teacherDesc:"Премиум голосовой учитель",
     wordsSubtitle:"Изучай английские слова", search:"Поиск слов..."
   },
   tr: {
@@ -338,7 +338,7 @@ const translations = {
     start:"Öğrenmeye başla →", yourProgress:"İlerlemen", totalXP:"Toplam XP",
     wordsLearned:"Öğrenilen kelimeler", correctAnswers:"Doğru cevaplar", learning:"Öğrenme",
     vocabDesc:"Yeni İngilizce kelimeler", grammarDesc:"Dil bilgisi dersleri", quizDesc:"Bilgini test et",
-    speakingDesc:"Telaffuz çalış", teacherDesc:"Ücretsiz sesli öğretmen",
+    speakingDesc:"Telaffuz çalış", teacherDesc:"Premium sesli öğretmen",
     wordsSubtitle:"İngilizce kelimeler öğren", search:"Kelime ara..."
   }
 };
@@ -573,8 +573,7 @@ const words = [
   ["Opportunity","Imkoniyat","Возможность"],["Confidence","Ishonch","Уверенность"]
 ];
 
-/* Internetdan qo'shilgan so'zlar (telefonda saqlanadi) */
-store("zx_extra", []).forEach(w => { if (!words.some(x => x[0].toLowerCase() === w[0].toLowerCase())) words.push(w); });
+/* Rus tilida — ruscha, boshqa tillarda — o'zbekcha tarjima */
 
 function renderWords() {
   const query = document.getElementById("wordSearch").value.trim().toLowerCase();
@@ -590,37 +589,14 @@ function renderWords() {
           <button class="btn small" data-learn="${esc(w[0])}" ${isLearned ? "disabled" : ""}>${isLearned ? "✓" : "+10 XP"}</button>
         </div>
       </div>`;
-  }).join("") || (query.length >= 2 ? `<button class="btn" data-online="${esc(query)}">🔎 "${esc(query)}" — internetdan qidirish</button>` : "<p>No words found.</p>");
+  }).join("") || "<p>No words found.</p>";
 }
 
 document.getElementById("wordList").addEventListener("click", e => {
   const speak = e.target.closest("[data-speak]");
   const learn = e.target.closest("[data-learn]");
-  const online = e.target.closest("[data-online]");
-  if (online) searchOnline(online.dataset.online);
   if (speak) speakText(speak.dataset.speak);
   if (learn) learnWord(learn.dataset.learn);
-});
-
-async function searchOnline(q) {
-  const box = document.getElementById("wordList");
-  box.innerHTML = "<p>...</p>";
-  try {
-    const o = await zxLookup(q);
-    const en = o.en.charAt(0).toUpperCase() + o.en.slice(1);
-    if (!words.some(x => x[0].toLowerCase() === en.toLowerCase())) {
-      const w = [en, o.uz, o.ru || o.uz];
-      words.push(w);
-      const ex = store("zx_extra", []); ex.push(w); save("zx_extra", ex.slice(-1000));
-    }
-    document.getElementById("wordSearch").value = en;
-    renderWords();
-  } catch (e) {
-    box.innerHTML = "<p>" + (e.message === "limit" ? "Bugungi bepul tarjima limiti tugadi. Ertaga urinib ko'ring." : "So'zni topib bo'lmadi. Internetni tekshiring.") + "</p>";
-  }
-}
-document.getElementById("wordSearch").addEventListener("keydown", e => {
-  if (e.key === "Enter") { const q = e.target.value.trim(); if (q.length >= 2 && !words.some(w => w.join(" ").toLowerCase().includes(q.toLowerCase()))) searchOnline(q); }
 });
 
 function learnWord(word) {
@@ -799,14 +775,20 @@ function similarity(said, expected) {
 let premium = false;
 
 async function checkPremium() {
-  premium = true;   /* AI ustoz hammaga tekin */
+  try {
+    const r = await fetch(API.premium, { credentials: "include" });
+    if (r.ok) {
+      const data = await r.json();
+      premium = data.premium === true;
+    }
+  } catch (e) { premium = false; }
   updatePremiumUI();
 }
 
 function updatePremiumUI() {
   document.getElementById("teacherLocked").classList.toggle("hidden", premium);
   document.getElementById("teacherUnlocked").classList.toggle("hidden", !premium);
-  document.getElementById("profilePremium").textContent = "✅ Free";
+  document.getElementById("profilePremium").textContent = premium ? "💎 Premium" : "🔒 Locked";
 }
 
 async function buyPremium() {
@@ -836,60 +818,6 @@ async function buyPremium() {
   btn.disabled = false;
 }
 
-// ---- Cheksiz lug'at (internet orqali) ----
-const zxCache={};try{Object.assign(zxCache,JSON.parse(localStorage.getItem("zx_c")||"{}"))}catch(e){}
-async function zxJ(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error("http "+r.status);return await r.json()}finally{clearTimeout(t)}}
-async function zxLookup(w){
-  w=w.toLowerCase().trim();if(zxCache[w])return zxCache[w];
-  const tr=async(q,p)=>{const d=await zxJ("https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+p);
-    if(d.responseStatus==429||/QUERY LENGTH|MYMEMORY WARNING/i.test(d.responseData&&d.responseData.translatedText||""))throw new Error("limit");return (d.responseData.translatedText||"").trim()};
-  let en=w,uz=await tr(w,"en|uz");
-  if(uz.toLowerCase()===w){uz=w;en=await tr(w,"uz|en")}
-  const o={en:en,uz:uz,ru:"",ph:"",pos:"",def:"",ex:""};
-  try{o.ru=await tr(en,"en|ru")}catch(e){}
-  if(/^[a-z' -]+$/i.test(en)&&en.split(" ").length===1){
-    try{const d=(await zxJ("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(en.toLowerCase())))[0];
-      o.ph=d.phonetic||"";const m=d.meanings[0];o.pos=m.partOfSpeech;o.def=m.definitions[0].definition;
-      const e=m.definitions.find(x=>x.example);o.ex=e?e.example:""}catch(e){}
-  }
-  zxCache[w]=o;try{localStorage.setItem("zx_c",JSON.stringify(zxCache))}catch(e){}
-  return o;
-}
-
-/* ---------- Tekin ustoz (server bo'lmasa ham ishlaydi) ---------- */
-const FIXES = [
-  [/\bI am go\b/i, "I am going", "I am going / I go", "'am' dan keyin -ing kerak: I am going. Oddiy holatda: I go."],
-  [/\b(he|she|it) don'?t\b/i, "He doesn't", "He doesn't like tea.", "he/she/it bilan 'doesn't' ishlatiladi."],
-  [/\b(he|she|it) (go|like|play|want|have|work|study|live)\b/i, "He goes", "He goes / She likes / He has", "he/she/it bilan fe'lga -s qo'shiladi."],
-  [/\bI (is|are)\b/i, "I am", "I am a student.", "'I' bilan faqat 'am' ishlatiladi."],
-  [/\b(you|we|they) is\b/i, "They are", "They are friends.", "you/we/they bilan 'are' ishlatiladi."],
-  [/\bmore better\b/i, "better", "better", "'better' o'zi qiyoslash darajasi, 'more' kerak emas."],
-  [/\byesterday I (go|eat|see|buy)\b/i, "I went", "I went / ate / saw / bought", "'yesterday' bilan o'tgan zamon ishlatiladi."]
-];
-const FOLLOW = ["What did you do today?","What is your favorite food?","Tell me about your best friend.","Where would you like to travel?","What do you do in your free time?","Why are you learning English?"];
-let followIdx = 0;
-function nextFollow() { return FOLLOW[followIdx++ % FOLLOW.length]; }
-
-async function localTeacher(text) {
-  const l = text.toLowerCase().trim();
-  const wordsIn = l.split(/[^a-z'ʻ‘’]+/).filter(Boolean);
-  if (/^(hi|hello|hey|salom)/.test(l)) return { show: "Hello! Let's practise. " + nextFollow(), say: "Hello! Let's practise. " + nextFollow() };
-  if (/present simple/.test(l)) return { show: "Present Simple: odatiy ishlar.\nI work. He works. I don't work. Does he work?", say: "I work. He works. I don't work. Does he work?" };
-  if (/past simple/.test(l)) return { show: "Past Simple: o'tgan tugagan ish.\nI worked. I went. I didn't go. Did you go?", say: "I worked. I went. I didn't go. Did you go?" };
-  if (/future/.test(l)) return { show: "Future: will + fe'l.\nI will call you tomorrow. I am going to study.", say: "I will call you tomorrow. I am going to study." };
-  for (const f of FIXES) {
-    if (f[0].test(text)) { xp += 10; saveProgress(); return { show: "✏️ Correct: " + f[1] + "\n" + f[3] + "\nMisol: " + f[2], say: "Correct: " + f[1] + ". " + nextFollow() }; }
-  }
-  if (wordsIn.length === 1) {
-    try {
-      const o = await zxLookup(wordsIn[0]);
-      return { show: `${o.en} = ${o.uz}` + (o.ph ? "  " + o.ph : "") + (o.def ? "\n" + o.def : "") + (o.ex ? "\nExample: " + o.ex : "") + "\nNow make a sentence with this word.", say: o.en + ". " + (o.ex || "") + " Now make a sentence with this word." };
-    } catch (e) { return { show: "So'zni topib bo'lmadi. Internetni tekshiring.", say: "" }; }
-  }
-  if (wordsIn.length >= 3) { xp += 15; saveProgress(); const q = nextFollow(); return { show: "✅ Good sentence! +15 XP\n" + q, say: "Good sentence! " + q }; }
-  return { show: "Ingliz tilida kamida 3 so'zli gap yozing, bitta so'z yozing yoki 'present simple' deb so'rang.", say: "" };
-}
-
 /* ---------- AI Teacher ---------- */
 const chatHistory = [];
 let sending = false;
@@ -904,6 +832,7 @@ function addMessage(text, type) {
 }
 
 async function sendMessage() {
+  if (!premium) { showPage("teacher"); return; }
   if (sending) return;
 
   const input = document.getElementById("teacherInput");
@@ -941,12 +870,8 @@ async function sendMessage() {
     speakText(data.reply);
     status.textContent = "";
   } catch (e) {
-    /* Server yo'q bo'lsa, ichki tekin ustoz javob beradi */
-    const r = await localTeacher(text);
-    chatHistory.push({ role: "assistant", content: r.show });
-    addMessage(r.show, "ai");
-    if (r.say) speakText(r.say);
-    status.textContent = "";
+    addMessage("AI Teacher server is not connected yet. Connect your AI backend to enable real conversations.", "ai");
+    status.textContent = "AI backend required.";
   }
 
   sending = false;
